@@ -219,10 +219,12 @@
     background:#fff;border-radius:22px 22px 0 0;
     box-shadow:0 -10px 30px rgba(90,70,70,.18);
     padding:8px 16px calc(16px + env(safe-area-inset-bottom));
-    transform:translateY(105%);transition:transform .26s cubic-bezier(.32,.72,.28,1);
+    transform:translateY(105%);visibility:hidden;
+    transition:transform .26s cubic-bezier(.32,.72,.28,1), visibility 0s linear .26s;
     max-width:520px;margin:0 auto;
   }
-  .sheet.on{transform:translateY(0)}
+  .sheet.on{transform:translateY(0);visibility:visible;
+    transition:transform .26s cubic-bezier(.32,.72,.28,1), visibility 0s linear 0s}
   .grab{width:36px;height:4px;border-radius:99px;background:#EADFD6;margin:2px auto 12px}
   .sheet-hd{display:flex;align-items:center;gap:9px;margin-bottom:11px}
   .sheet-ic{
