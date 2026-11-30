@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="청진클린 비서실">
+<meta name="theme-color" content="#FBF4EA">
+<meta name="description" content="청진클린 비서실 통합 현황판 — 채널 가동 상태와 오늘 루틴">
+<title>청진클린 비서실 현황판</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+  :root{
+    --ivory:#FBF4EA;
+    --ivory-deep:#F5E9DA;
+    --card:#FFFFFF;
+    --ink:#3F3234;
+    --ink-soft:#8A777A;
+    --pink:#F3A7B8;
+    --pink-deep:#E2839A;
+    --pink-soft:#FDE7EC;
+    --mint:#9FD3C3;
+    --mint-soft:#E6F5F0;
+    --amber:#F2C879;
+    --amber-soft:#FDF3DE;
+    --line:#F0E4D6;
+    --shadow:0 6px 18px rgba(120,90,80,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #FFF1F4 0%, rgba(255,241,244,0) 60%),
+      var(--ivory);
+    color:var(--ink);
+    line-height:1.5;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 8px}
+
+  /* ── header ───────────────────────────── */
+  header{display:flex;gap:12px;align-items:flex-start;margin:4px 0 14px}
+  .mascot{flex:0 0 72px;width:72px;height:72px;filter:drop-shadow(0 6px 10px rgba(226,131,154,.25))}
+  .head-right{flex:1;min-width:0}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{font-size:15px;font-weight:800;letter-spacing:-.2px}
+  .live{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;
+    color:#fff;background:linear-gradient(135deg,#F58BA3,#E0657F);
+    padding:3px 8px;border-radius:999px;
+  }
+  .live i{width:6px;height:6px;border-radius:50%;background:#fff;display:block;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+  .bubble{
+    margin-top:7px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;
+    box-shadow:var(--shadow);color:#4A3A3D;
+  }
+  .bubble b{color:var(--pink-deep)}
+  .stamp{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:11.5px;color:var(--ink-soft)}
+  .refresh{
+    display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-soft);font-size:11.5px;font-weight:700;
+    padding:5px 10px;border-radius:999px;
+  }
+  .refresh:active{transform:scale(.96)}
+  .refresh svg{width:12px;height:12px}
+
+  /* ── summary chips ────────────────────── */
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:10px 6px;text-align:center;box-shadow:var(--shadow);
+  }
+  .chip .n{font-size:19px;font-weight:800;letter-spacing:-.5px;color:var(--pink-deep)}
+  .chip .k{font-size:10px;color:var(--ink-soft);font-weight:700;margin-top:1px}
+
+  /* ── sections ─────────────────────────── */
+  h2.sec{
+    display:flex;align-items:center;gap:7px;
+    font-size:13px;font-weight:800;color:#6B565A;margin:18px 2px 9px;
+  }
+  h2.sec span.dot{width:7px;height:7px;border-radius:50%;background:var(--pink);display:block}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);margin-bottom:9px;overflow:hidden;
+  }
+
+  /* ── assistant cards ──────────────────── */
+  .assist{display:flex;gap:10px;padding:12px 13px}
+  .assist .avatar{
+    flex:0 0 40px;width:40px;height:40px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+    color:#fff;
+  }
+  .avatar.rumi{background:linear-gradient(135deg,#F9B7C6,#E2839A)}
+  .avatar.dongsaeng{background:linear-gradient(135deg,#B7E0D2,#7DBFAB)}
+  .assist .who{flex:1;min-width:0}
+  .assist .nm{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .assist .nm .dev{font-size:10px;font-weight:700;color:var(--ink-soft);background:var(--ivory-deep);padding:2px 6px;border-radius:6px}
+  .assist .role{font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+  .assist ul{margin:7px 0 0;padding-left:15px;font-size:11.5px;color:#5D4B4E}
+  .assist li{margin:1px 0}
+
+  .badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .badge.active{background:var(--mint-soft);color:#2F7A66}
+  .badge.wait{background:var(--amber-soft);color:#A2762A}
+  .badge.warn{background:var(--pink-soft);color:#C0546E}
+  .badge.done{background:var(--mint-soft);color:#2F7A66}
+  .badge.soon{background:#F1EFEA;color:#8A7C74}
+
+  /* ── channel cards ────────────────────── */
+  .ch{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+      border-radius:16px;box-shadow:var(--shadow);margin-bottom:9px;padding:0;color:inherit;font:inherit;display:block}
+  .ch .top{display:flex;align-items:center;gap:10px;padding:12px 13px}
+  .ch .ic{
+    flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--pink-soft);
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+  }
+  .ch .mid{flex:1;min-width:0}
+  .ch .nm{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .ch .hd{font-size:11px;color:var(--ink-soft);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch .sm{font-size:11.5px;color:#5D4B4E;padding:0 13px 10px 57px;margin-top:-4px}
+  .ch .more{
+    display:none;padding:0 13px 13px 57px;font-size:11.5px;color:#5D4B4E;
+  }
+  .ch .more .box{background:var(--ivory);border-radius:12px;padding:10px 11px}
+  .ch .more a{
+    display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--pink-deep);
+    text-decoration:none;border-bottom:1px solid rgba(226,131,154,.35);padding-bottom:1px;
+  }
+  .ch.open .more{display:block}
+  .ch .caret{color:#C9B6AC;font-size:11px;transition:transform .18s ease}
+  .ch.open .caret{transform:rotate(180deg)}
+
+  /* ── timeline ─────────────────────────── */
+  .tl{position:relative;padding:4px 0 0 0}
+  .row{display:flex;gap:11px;padding:12px 13px;border-bottom:1px solid var(--line);position:relative}
+  .row:last-child{border-bottom:0}
+  .row .tm{flex:0 0 46px;font-size:12.5px;font-weight:800;color:var(--pink-deep);padding-top:1px}
+  .row .bd{flex:1;min-width:0}
+  .row .tt{font-size:13px;font-weight:800}
+  .row .tx{font-size:11.5px;color:#5D4B4E;margin-top:2px}
+  .row .st{flex:0 0 auto}
+
+  /* ── pending ──────────────────────────── */
+  .pd{padding:12px 13px}
+  .pd .tt{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pd .tag{font-size:10px;font-weight:800;color:#A2762A;background:var(--amber-soft);padding:2px 7px;border-radius:7px}
+  .pd .tx{font-size:11.5px;color:#5D4B4E;margin-top:4px}
+  .dnote{font-size:11px;color:#A99890;margin:-4px 2px 9px;line-height:1.5}
+
+  /* ── tabs ─────────────────────────────── */
+  nav.tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+  }
+  .tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{
+    border:0;background:transparent;font:inherit;color:var(--ink-soft);
+    font-size:11.5px;font-weight:800;padding:7px 0 5px;border-radius:12px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+  }
+  .tab .em{font-size:16px;line-height:1}
+  .tab.on{background:var(--pink-soft);color:var(--pink-deep)}
+  .panel{display:none}
+  .panel.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .foot{text-align:center;font-size:10.5px;color:#B7A79F;margin:18px 0 6px;line-height:1.6}
+  .fallback{
+    background:var(--pink-soft);border:1px dashed var(--pink);
+    color:#A84C64;border-radius:14px;padding:12px 13px;font-size:12px;margin-bottom:12px;
+  }
+  .loading{color:var(--ink-soft);font-size:12px;text-align:center;padding:26px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="mascot" viewBox="0 0 100 100" aria-label="루미 캐릭터" role="img">
+      <defs>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFEAF0"/>
+          <stop offset="22%" stop-color="#FBC0CE"/>
+          <stop offset="48%" stop-color="#F0A0B4"/>
+          <stop offset="62%" stop-color="#FFD3DE"/>
+          <stop offset="82%" stop-color="#E88AA2"/>
+          <stop offset="100%" stop-color="#F7B9C7"/>
+        </linearGradient>
+        <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+          <stop offset="55%" stop-color="#ffffff" stop-opacity=".12"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="50" cy="88" rx="24" ry="5" fill="#E9C9CF" opacity=".45"/>
+      <path d="M28 24 H72 V48 H28 V72 H72" fill="none" stroke="url(#metal)" stroke-width="14"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M28 24 H72 V48 H28 V72 H72" fill="none" stroke="url(#sheen)" stroke-width="6"
+            stroke-linecap="round" stroke-linejoin="round" opacity=".7" transform="translate(-1.5,-2)"/>
+      <circle cx="44" cy="60" r="3.2" fill="#6B4A50"/>
+      <circle cx="58" cy="60" r="3.2" fill="#6B4A50"/>
+      <circle cx="45" cy="59" r="1" fill="#fff"/>
+      <circle cx="59" cy="59" r="1" fill="#fff"/>
+      <circle cx="36" cy="65" r="3.4" fill="#F58BA3" opacity=".38"/>
+      <circle cx="66" cy="65" r="3.4" fill="#F58BA3" opacity=".38"/>
+      <path d="M46 66 q4 3.4 8 0" fill="none" stroke="#6B4A50" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="80" cy="16" r="2" fill="#F7C9D5"/>
+      <circle cx="86" cy="24" r="1.3" fill="#F7C9D5"/>
+    </svg>
+
+    <div class="head-right">
+      <div class="brandline">
+        <span class="brand">청진클린 비서실 현황판</span>
+        <span class="live"><i></i>LIVE</span>
+      </div>
+      <div class="bubble" id="notice">현황을 불러오는 중이에요…</div>
+      <div class="stamp">
+        <span id="stamp">업데이트 —</span>
+        <button class="refresh" id="refreshBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>
+          </svg>
+          새로고침
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="fallback"></div>
+
+  <section class="panel on" id="panel-home">
+    <div class="summary" id="summary"></div>
+
+    <h2 class="sec"><span class="dot"></span>비서실 가동 현황</h2>
+    <div id="assistants"></div>
+
+    <h2 class="sec"><span class="dot"></span>채널별 상태 <span style="font-weight:600;color:#A99890;font-size:11px">카드를 누르면 자세히</span></h2>
+    <div id="channels"></div>
+  </section>
+
+  <section class="panel" id="panel-routine">
+    <h2 class="sec"><span class="dot"></span>오늘 자동 루틴 <span id="routineDate" style="font-weight:600;color:#A99890;font-size:11px"></span></h2>
+    <div class="card tl" id="routines"></div>
+  </section>
+
+  <section class="panel" id="panel-check">
+    <h2 class="sec"><span class="dot"></span>사장님 확인만 남은 것</h2>
+    <div id="pending"></div>
+
+    <h2 class="sec"><span class="dot"></span>동생폰 작업함</h2>
+    <p class="dnote" id="dongsaengNote"></p>
+    <div id="dongsaengItems"></div>
+  </section>
+
+  <p class="foot">
+    공개용 요약 현황판이에요. 고객사 상호·개인 연락처·금액 같은 내용은 넣지 않았습니다.<br>
+    홈 화면에 추가하면 앱처럼 열려요 (브라우저 메뉴 → 홈 화면에 추가)
+  </p>
+</div>
+
+<nav class="tabs">
+  <div class="tabs-in">
+    <button class="tab on" data-panel="home" type="button"><span class="em">🏠</span>홈</button>
+    <button class="tab" data-panel="routine" type="button"><span class="em">🕘</span>루틴</button>
+    <button class="tab" data-panel="check" type="button"><span class="em">✅</span>체크</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* 탭 전환 */
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+      btn.classList.add('on');
+      const p = document.getElementById('panel-' + btn.dataset.panel);
+      if (p) p.classList.add('on');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  function badge(key, text){
+    return '<span class="badge ' + esc(key || 'soon') + '">' + esc(text || '') + '</span>';
+  }
+
+  function render(d){
+    $('#notice').innerHTML = d.notice || '오늘도 조용히 돌아가고 있어요.';
+    $('#stamp').textContent = '업데이트 ' + (d.updated_at || '—');
+    $('#routineDate').textContent = d.date_label ? '· ' + d.date_label : '';
+
+    const s = d.summary || {};
+    const chips = [
+      ['live_channels', '가동 채널'],
+      ['completed_recent', '누적 공개물'],
+      ['pending_count', '확인 대기'],
+      ['today_routines', '오늘 루틴']
+    ];
+    $('#summary').innerHTML = chips.map(([k, label]) =>
+      '<div class="chip"><div class="n">' + esc(s[k] == null ? '-' : s[k]) + '</div><div class="k">' + label + '</div></div>'
+    ).join('');
+
+    $('#assistants').innerHTML = (d.assistants || []).map(a =>
+      '<div class="card assist">' +
+        '<div class="avatar ' + esc(a.id) + '">' + esc((a.name || '?').slice(0,1)) + '</div>' +
+        '<div class="who">' +
+          '<div class="nm">' + esc(a.name) + '<span class="dev">' + esc(a.device) + '</span>' + badge(a.status_key, a.status) + '</div>' +
+          '<div class="role">' + esc(a.role) + '</div>' +
+          '<ul>' + (a.duties || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+        '</div>' +
+      '</div>'
+    ).join('');
+
+    $('#channels').innerHTML = (d.channels || []).map((c, i) =>
+      '<div class="ch" data-ch="' + i + '">' +
+        '<div class="top">' +
+          '<div class="ic">' + esc(c.emoji || '•') + '</div>' +
+          '<div class="mid">' +
+            '<div class="nm">' + esc(c.name) + badge(c.status_key, c.status) + '</div>' +
+            '<div class="hd">' + esc(c.handle) + '</div>' +
+          '</div>' +
+          '<span class="caret">▼</span>' +
+        '</div>' +
+        '<div class="sm">' + esc(c.summary) + '</div>' +
+        '<div class="more"><div class="box">' + esc(c.detail) +
+          (c.url ? '<br><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.link_label || '바로가기') + ' →</a>' : '') +
+        '</div></div>' +
+      '</div>'
+    ).join('');
+
+    document.querySelectorAll('.ch').forEach(el => {
+      el.addEventListener('click', (ev) => {
+        if (ev.target.tagName === 'A') return;
+        el.classList.toggle('open');
+      });
+    });
+
+    $('#routines').innerHTML = (d.routines || []).map(r =>
+      '<div class="row">' +
+        '<div class="tm">' + esc(r.time) + '</div>' +
+        '<div class="bd"><div class="tt">' + esc(r.title) + '</div><div class="tx">' + esc(r.body) + '</div></div>' +
+        '<div class="st">' + badge(r.status_key, r.status) + '</div>' +
+      '</div>'
+    ).join('');
+
+    $('#pending').innerHTML = (d.pending_decisions || []).map(p =>
+      '<div class="card pd">' +
+        '<div class="tt">' + esc(p.title) + (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '') + '</div>' +
+        '<div class="tx">' + esc(p.body) + '</div>' +
+      '</div>'
+    ).join('');
+
+    $('#dongsaengNote').textContent = d.dongsaeng_note || '';
+    $('#dongsaengItems').innerHTML = (d.dongsaeng_items || []).map(p =>
+      '<div class="card pd">' +
+        '<div class="tt">' + esc(p.group) + (p.status ? badge(p.status_key, p.status) : '') + '</div>' +
+        '<div class="tx">' + esc(p.detail) + '</div>' +
+      '</div>'
+    ).join('');
+
+    $('#fallback').innerHTML = '';
+  }
+
+  function failed(){
+    $('#fallback').innerHTML =
+      '<div class="fallback">현황 데이터를 못 불러왔어요. 잠시 뒤 <b>새로고침</b>을 한 번 눌러주세요. ' +
+      '(그래도 안 되면 이 화면은 열리지만 숫자·카드는 비어 있을 수 있어요)</div>';
+    if ($('#notice').textContent.indexOf('불러오는') >= 0) {
+      $('#notice').textContent = '오늘도 조용히 돌아가고 있어요.';
+    }
+  }
+
+  function load(){
+    fetch('./status.json?t=' + Date.now(), {cache:'no-store'})
+      .then(res => { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+      .then(render)
+      .catch(failed);
+  }
+
+  $('#refreshBtn').addEventListener('click', () => {
+    $('#stamp').textContent = '업데이트 중…';
+    load();
+  });
+
+  load();
+  setInterval(load, 10 * 60 * 1000); /* 10분마다 조용히 갱신 */
+})();
+</script>
+</body>
+</html>

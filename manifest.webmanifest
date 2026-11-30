@@ -1,0 +1,20 @@
+{
+  "name": "청진클린 비서실 현황판",
+  "short_name": "비서실",
+  "description": "청진클린 채널 가동 상태와 오늘 루틴",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF4EA",
+  "theme_color": "#FBF4EA",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
