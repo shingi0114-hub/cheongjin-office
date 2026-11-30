@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-01 05:36 KST",
+  "updated_at": "2026-12-01 06:18 KST",
   "date_label": "2026년 12월 1일 화요일",
   "notice": "오늘은 두 가지만 남았어요. 09:00 스레드 14편(병원 검사 장비 발판)이랑 11:30 「청소에 진심 #9」 3채널 업로드. 확정본과 사진은 이미 준비돼 있어서 시간만 되면 바로 나갑니다.",
   "summary": {
-    "live_channels": 6,
+    "live_channels": 7,
     "completed_recent": 37,
     "completed_note": "스레드 13편 + 쇼츠 8편 + 클립 8편 + 카카오맵 소식 8건",
     "pending_count": 4,
@@ -20,6 +20,7 @@
       "duties": [
         "스레드 @cheongjin_clean 매일 1편",
         "네이버 블로그 글·임시저장",
+        "티스토리(cheongjin) 현장 사진 시 확인 후 발행",
         "쇼츠 → 유튜브·클립·카카오맵 3채널",
         "당근 비즈프로필 소식",
         "매일 10:30·11:30 채널 소통 점검"
@@ -97,6 +98,18 @@
       "url": "https://blog.naver.com/gg-clean",
       "link_label": "블로그 열기",
       "emoji": "📝"
+    },
+    {
+      "id": "tistory",
+      "name": "티스토리",
+      "handle": "cheongjin.tistory.com",
+      "status": "개설 완료 · 대기",
+      "status_key": "active",
+      "summary": "신규 개설 완료 · 현장 사진 받으면 발행",
+      "detail": "오늘(12/1) 대표 블로그로 신규 개설 완료. 주기 루틴 없이 현장 사진을 주실 때만 네이버 블로그와 겹치지 않게 새로 써서 확인받은 뒤 바로 발행합니다.",
+      "url": "https://cheongjin.tistory.com",
+      "link_label": "티스토리 열기",
+      "emoji": "✍️"
     },
     {
       "id": "youtube",
