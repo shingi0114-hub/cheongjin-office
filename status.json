@@ -7,7 +7,7 @@
     "completed_recent": 43,
     "completed_note": "스레드 16편 + 유튜브·쇼츠 10편 + 클립 8편 + 카카오맵 소식 9건",
     "pending_count": 4,
-    "today_routines": 6
+    "today_routines": 7
   },
   "assistants": [
     {
@@ -195,9 +195,16 @@
       "status_key": "wait"
     },
     {
+      "time": "매일 14:00",
+      "title": "🧵 스레드 동생폰 (@cheongjin_) · 하루 1장",
+      "body": "[비서1 제작] 궁금증 유발 카드(번호·상호 제외) + 청소 이야기 2~3줄 → [사장님] 동생폰 스레드 앱 복사 업로드",
+      "status": "일정 추가",
+      "status_key": "wait"
+    },
+    {
       "time": "수시",
-      "title": "📱 동생폰 스레드·인스타 릴스 (@cheongjin_)",
-      "body": "[비서1 준비] 청소 지식 스레드 초안 + 릴스 영상·문구 → [사장님] 동생폰에서 스레드·인스타 릴스 직접 업로드",
+      "title": "📱 동생폰 인스타 릴스 (@cheongjin_)",
+      "body": "[비서1 준비] 릴스 영상·문구 전달 → [사장님] 동생폰 인스타 앱에서 직접 업로드",
       "status": "수동 전환",
       "status_key": "wait"
     },
