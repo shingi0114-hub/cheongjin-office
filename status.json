@@ -88,8 +88,8 @@
       "status_key": "active",
       "summary": "매일 09:00 · 루미가 글·영상 전달 → 폰 업로드",
       "detail": "16편까지 게시됐고, 오늘(12/4) 17편(옷가게 유리창)부터는 계정 보호를 위해 루미가 2~3줄 한 화면 본문과 영상만 보내드리면 사장님이 폰 스레드 앱에서 복사해 올립니다.",
-      "url": "https://www.threads.com/@cheongjin_clean",
-      "link_label": "스레드 열기",
+      "url": "https://www.threads.com/",
+      "link_label": "스레드 올리기",
       "emoji": "🧵"
     },
     {
@@ -100,8 +100,8 @@
       "status_key": "active",
       "summary": "매일 10:30 · 링크·댓글 초안 전달 → 폰 소통",
       "detail": "네이버 로그인 없이 매일 10:30 부천 지역 블로그 링크와 복사용 댓글 초안을 보내드립니다. 현장 사진을 주시면 블로그 원고도 작성해 드립니다.",
-      "url": "https://blog.naver.com/gg-clean",
-      "link_label": "블로그 열기",
+      "url": "https://blog.naver.com/PostWriteForm.naver?blogId=gg-clean",
+      "link_label": "블로그 글쓰기",
       "emoji": "📝"
     },
     {
@@ -112,8 +112,8 @@
       "status_key": "active",
       "summary": "현장 사진 시 별도 원고 전달 → 직접 발행",
       "detail": "12/1 개설 완료 상태이며, 현장 사진을 주실 때만 네이버와 겹치지 않게 별도 원고를 써드리니 확인 후 직접 발행하시면 됩니다.",
-      "url": "https://cheongjin.tistory.com",
-      "link_label": "티스토리 열기",
+      "url": "https://cheongjin.tistory.com/manage/newpost/",
+      "link_label": "티스토리 글쓰기",
       "emoji": "✍️"
     },
     {
@@ -124,8 +124,8 @@
       "status_key": "active",
       "summary": "#9 완료 · 매일 11:30 #10부터 영상·문구 전달",
       "detail": "어제 #9(창틀 결로·곰팡이)까지 게시 완료됐고, 오늘 #10부터는 영상과 제목·설명·해시태그를 보내드리면 유튜브 앱에서 직접 올립니다.",
-      "url": "https://www.youtube.com/channel/UCNjRFKhxI_1IkMQT2T3bQIw",
-      "link_label": "채널 열기",
+      "url": "https://studio.youtube.com/channel/UCNjRFKhxI_1IkMQT2T3bQIw",
+      "link_label": "스튜디오에서 올리기",
       "emoji": "▶️"
     },
     {
@@ -136,8 +136,8 @@
       "status_key": "active",
       "summary": "영상 + 본문/해시태그 분리 말풍선 전달",
       "detail": "복붙 오류가 안 나도록 이모지 뺀 본문과 해시태그(#단어+띄어쓰기)를 말풍선 2개로 나눠 보내드립니다. 장소는 청진클린(소향로 195) 지정!",
-      "url": "https://clip.naver.com/@cheongjin_clean",
-      "link_label": "클립 열기",
+      "url": "https://creators.naver.com/clip",
+      "link_label": "클립 크리에이터",
       "emoji": "🎬"
     },
     {
@@ -148,8 +148,8 @@
       "status_key": "active",
       "summary": "매장 소식 9건 노출 · #10부터 직접 등록",
       "detail": "어제 #9까지 소식 발행 완료됐습니다. 앞으로는 숏폼 영상과 소식 문구를 전달해 드리니 카카오비즈니스 앱에서 바로 올리시면 됩니다.",
-      "url": "https://place.map.kakao.com/1546797484",
-      "link_label": "매장 보기",
+      "url": "https://business.kakao.com/space/10103653",
+      "link_label": "카카오 소식 올리기",
       "emoji": "🗺️"
     },
     {
@@ -160,8 +160,8 @@
       "status_key": "warn",
       "summary": "화·금 11:00 소식 / 매일 11:30 스토리 문구 전달",
       "detail": "화·금 소식(사진 4~5장+문구)과 매일 쇼츠 스토리(당근용 영상+문구)를 보내드립니다. 현재 앱 내 미응답 견적 1건 확인이 남아 있고, 유료 광고는 중지 상태입니다.",
-      "url": "https://www.daangn.com/kr/",
-      "link_label": "당근 열기",
+      "url": "https://biz.daangn.com/",
+      "link_label": "당근 비즈 관리",
       "emoji": "🥕"
     }
   ],
