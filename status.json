@@ -136,7 +136,7 @@
       "status_key": "active",
       "summary": "영상 + 본문/해시태그 분리 말풍선 전달",
       "detail": "복붙 오류가 안 나도록 이모지 뺀 본문과 해시태그(#단어+띄어쓰기)를 말풍선 2개로 나눠 보내드립니다. 장소는 청진클린(소향로 195) 지정!",
-      "url": "https://creators.naver.com/clip",
+      "url": "https://clipcreators.naver.com/web",
       "link_label": "클립 크리에이터",
       "emoji": "🎬"
     },
